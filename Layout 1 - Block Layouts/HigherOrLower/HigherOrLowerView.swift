@@ -12,14 +12,20 @@ struct HigherOrLowerView: View {
     // MARK: - Computed properties
 
     var body: some View {
-        VStack {
-
-            // Build the screen here.
-            Text("Higher or Lower")
-                .font(.largeTitle)
+        ZStack {
+            Color.black
             
-            Text("A card game for one player")
+            VStack {
 
+                // Build the screen here.
+                Text("Higher or Lower")
+                    .font(.largeTitle)
+                    .foregroundStyle(.white)
+                
+                Text("A card game for one player")
+                    .foregroundStyle(.white)
+
+            }
         }
         .frame(width: 420, height: 480)
     }
