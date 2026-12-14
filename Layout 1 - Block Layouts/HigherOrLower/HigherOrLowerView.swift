@@ -15,7 +15,10 @@ struct HigherOrLowerView: View {
         VStack {
 
             // Build the screen here.
-            Text("Challenge 6")
+            Text("Higher or Lower")
+                .font(.largeTitle)
+            
+            Text("A card game for one player")
 
         }
         .frame(width: 420, height: 480)

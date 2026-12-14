@@ -15,8 +15,22 @@ struct BlocksView: View {
         VStack {
 
             // Build the screen here.
-            Text("Blocks")
-
+            HStack {
+                Text("Top left")
+                
+                Spacer()
+                
+                Text("Top right")
+            }
+            
+            HStack {
+                Rectangle()
+                    .fill(Color.orange)
+                
+                Rectangle()
+                    .fill(Color.green)
+            }
+            
         }
         .frame(width: 400, height: 300)
     }
