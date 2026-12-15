@@ -8,6 +8,17 @@
 import SwiftUI
 
 struct HigherOrLowerView: View {
+    
+    // MARK: - Stored properies
+    
+    // To keep track of the score, and other things
+    @State var game: Game = Game(
+        cards: [7, 3, 10, 1, 8, 12, 5, 9, 2, 11],
+        position: 0,
+        score: 0,
+        message: "Will the next card be higher or lower?",
+        playing: true
+    )
 
     // MARK: - Computed properties
 
@@ -19,14 +30,14 @@ struct HigherOrLowerView: View {
                 Text("Higher or Lower")
                     .font(.title2)
                 Spacer()
-                Text("Score: 0")
+                Text("Score: \(game.score)")
                     .font(.title2)
             }
 
             Spacer()
 
             // The card showing now.
-            Text("7")
+            Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
                 .foregroundStyle(Color.black)
                 .frame(width: 120, height: 180)
@@ -34,19 +45,29 @@ struct HigherOrLowerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
-            Text("Will the next card be higher or lower?")
+            Text(game.message)
 
             Spacer()
 
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
-                    // Nothing happens yet.
+                    nextCard()
+                    
+                    if game.cards[game.position] > game.cards[game.position - 1] && game.playing {
+                            game.score += 1
+                            game.message = "Right! The next card is \(game.cards[game.position])"
+                        }
                 }
                 .buttonStyle(.borderedProminent)
 
                 Button("Lower") {
-                    // Nothing happens yet.
+                    nextCard()
+                    
+                    if game.cards[game.position] < game.cards[game.position - 1] && game.playing {
+                            game.score += 1
+                            game.message = "Right! The next card is \(game.cards[game.position])"
+                        }
                 }
                 .buttonStyle(.borderedProminent)
             }
@@ -54,6 +75,16 @@ struct HigherOrLowerView: View {
         }
         .padding()
         .frame(width: 420, height: 480)
+    }
+    
+    func nextCard() {
+        if game.position < game.cards.count - 1 {
+            game.position += 1
+            game.message = "Wrong. The next card is \(game.cards[game.position])"
+        } else {
+            game.message = "This is the last card!"
+            game.playing = false
+        }
     }
 }
 
